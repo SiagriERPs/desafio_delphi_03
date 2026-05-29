@@ -55,5 +55,123 @@ Levando em consideraÃ§Ã£o o cenÃ¡rio descrito, deverÃ¡ ser desenvolvido um aplic
   * Criatividade;
   * Performance;
   * Manutenabilidade;
-  * Testes UnitÃ¡rios (quando necessÃ¡rio)
+  * Testes Unitários (quando necessário)
   * ... pois avaliaremos tudo isso!
+
+---
+
+# Sobre a Implementação
+
+## Visão Geral
+
+Este projeto implementa um **Sistema de Controle de Negociações** (`SistemaNegociacoes`) desenvolvido em Delphi VCL com banco de dados Firebird 2.1. A aplicação permite cadastrar produtores, distribuidores e produtos, além de registrar e gerenciar negociações entre produtores e distribuidores com controle de crédito em tempo real.
+
+### Estrutura das Telas
+
+| Unit | Descrição |
+|------|-----------|
+| `Main` | Tela principal com menu de navegação por botões |
+| `frmCadProdutor` | Cadastro de produtores e seus limites de crédito por distribuidor |
+| `frmCadDistribuidor` | Cadastro de distribuidores |
+| `FrmCadastroProduto` | Cadastro de produtos com preço de venda |
+| `frmNegociacao` | Manutenção de negociações (itens, totalizador, validação de crédito) |
+| `frmNegociacaoStatus` | Alteração de status de negociações (Aprovada / Concluir / Cancelada) |
+| `frmConsultaNegociacao` | Consulta e filtro de negociações com acesso ao relatório |
+| `frmRelatorioNegociacoes` | Relatório impresso das negociações filtradas |
+
+### Camada de Dados
+
+As classes de domínio (`Produtor`, `Distribuidor`, `Produto`, `Negociacao`, `Credito`) encapsulam as regras de negócio e se comunicam com o banco via `Conexao.pas`, utilizando FireDAC como driver de acesso.
+
+---
+
+## A Classe GerenciadorDeSQL
+
+`GerenciadorDeSQL.pas` é um **construtor de queries SQL** orientado a interfaces, que permite montar instruções SELECT de forma programática, segura e reutilizável ? sem concatenação manual de strings espalhadas pelo código.
+
+### Interfaces Disponíveis
+
+| Interface | Responsabilidade |
+|-----------|-----------------|
+| `IField` | Representa um campo (coluna) do SELECT |
+| `IJoin` | Contrato base para qualquer tipo de JOIN |
+| `ISelect` | Constrói um SELECT completo (campos, tabela, JOINs, WHERE, GROUP BY, HAVING, ORDER BY, paginação) |
+| `IUnion` | Combina múltiplos `ISelect` em um UNION |
+
+### Classes Concretas
+
+| Classe | Implementa |
+|--------|-----------|
+| `TField` | `IField` |
+| `TSelect` | `ISelect` |
+| `TInnerJoin` | `IJoin` ? gera `INNER JOIN` |
+| `TLeftJoin` | `IJoin` ? gera `LEFT OUTER JOIN` |
+| `TRigthJoin` | `IJoin` ? gera `RIGHT OUTER JOIN` |
+| `TUnion` | `IUnion` |
+
+### Exemplo de Uso
+
+```delphi
+var
+  vSelect: ISelect;
+begin
+  vSelect := TSelect.Create;
+  vSelect.NomeTabela := 'NEGOCIACAO N';
+  vSelect.Campo      := 'N.ID_NEGOCIACAO';
+  vSelect.Campo      := 'N.DATA_CADASTRO';
+  vSelect.Campo      := 'P.NOME AS PRODUTOR';
+  vSelect.InnerJoin  := 'PRODUTOR P ON P.ID_PRODUTOR = N.ID_PRODUTOR';
+  vSelect.Where      := 'N.STATUS = ''APROVADA''';
+  vSelect.OrdeBy     := 'N.DATA_CADASTRO DESC';
+
+  // Retorna a string SQL pronta para uso no FireDAC
+  ShowMessage(vSelect.SqlSelect);
+end;
+```
+
+#### Com paginação (sintaxe Firebird FIRST / SKIP)
+
+```delphi
+vSelect.UsarPaginacao := True;
+vSelect.First         := 10;  // quantidade de registros
+vSelect.Skip          := 20;  // deslocamento (offset)
+```
+
+#### Com UNION
+
+```delphi
+var
+  vUnion: IUnion;
+  vS1, vS2: ISelect;
+begin
+  vS1 := TSelect.Create;
+  // ... configura vS1 ...
+
+  vS2 := TSelect.Create;
+  // ... configura vS2 ...
+
+  vUnion := TUnion.Create;
+  vUnion.AddSelect(vS1);
+  vUnion.AddSelect(vS2);
+  vUnion.OrderBy := 'DATA_CADASTRO';
+
+  ShowMessage(vUnion.SqlSelectUnion);
+end;
+```
+
+### Dicas de Implementação
+
+1. **Prefira `ISelect` ao invés de `TSelect` nas declarações** ? usar a interface garante que o gerenciamento de memória seja feito por contagem de referências, sem necessidade de `try/finally` com `Free`.
+
+2. **Reutilize com `LimparSqlGerado`** ? em vez de criar uma nova instância a cada consulta, chame `LimparSqlGerado` para redefinir todos os campos, JOINs e cláusulas, reaproveitando o objeto.
+
+3. **Use `SetField(IField)` para campos calculados** ? quando precisar de um campo com alias ou expressão complexa (`SUM(valor) AS total`), instancie um `TField` diretamente, defina `Nome` com a expressão completa e passe-o via `SetField`.
+
+4. **Campos adicionados são acumulativos** ? cada chamada a `Campo` (ou `SetField`) *acrescenta* um campo à lista. Chame `LimparSqlGerado` antes de reutilizar o objeto para evitar duplicatas.
+
+5. **Atenção ao typo `TRigthJoin`** ? a classe está grafada com `i` antes de `g` (`Rigth` em vez de `Right`). Ao referenciar a classe concreta no código, use `TRigthJoin`; a interface `IJoin` e a property `RightJoin` de `ISelect` estão corretas.
+
+6. **Validação de SQL gerado** ? a property `SqlSelect` usa um `TStringList` interno e retorna o texto com quebras de linha (`Text`). Ao passar para o FireDAC, faça `Trim()` ou substitua quebras por espaço caso o driver não aceite queries multilinha em determinados contextos.
+
+7. **Extensibilidade** ? para adicionar novos tipos de JOIN (ex.: `CROSS JOIN`) basta criar uma nova classe que implemente `IJoin` e registrá-la via `AddJoin(Value: IJoin)`, sem alterar as classes existentes (aberto para extensão, fechado para modificação ? princípio OCP do SOLID).
+
