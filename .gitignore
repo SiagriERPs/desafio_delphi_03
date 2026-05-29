@@ -66,3 +66,11 @@ __recovery/
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
+
+# Delphi compiled output directory
+Win32/
+
+# Firebird database files
+*.fdb
+*.FDB
+data/
