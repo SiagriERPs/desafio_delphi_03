@@ -1,0 +1,117 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9A2B3C4D-2222-4A11-9C11-222222222222}</ProjectGuid>
+        <MainSource>ControleX.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Base</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+        <FrameworkType>VCL</FrameworkType>
+        <ProjectVersion>19.6</ProjectVersion>
+        <ProjectName Condition="'$(ProjectName)'==''">ControleX</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <SanitizedProjectName>ControleX</SanitizedProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+        <DCC_ExeOutput>..\bin</DCC_ExeOutput>
+        <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="View\uMainForm.pas">
+            <Form>frmMain</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uProdutorForm.pas">
+            <Form>frmProdutor</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uProdutorEdicaoForm.pas">
+            <Form>frmProdutorEdicao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uDistribuidorForm.pas">
+            <Form>frmDistribuidor</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uDistribuidorEdicaoForm.pas">
+            <Form>frmDistribuidorEdicao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uProdutoForm.pas">
+            <Form>frmProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uProdutoEdicaoForm.pas">
+            <Form>frmProdutoEdicao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uNegociacaoEdicaoForm.pas">
+            <Form>frmNegociacaoEdicao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uConsultaNegociacaoForm.pas">
+            <Form>frmConsultaNegociacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\uRelatorioPreviewForm.pas">
+            <Form>frmRelatorioPreview</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Model\uProdutor.pas"/>
+        <DCCReference Include="Model\uDistribuidor.pas"/>
+        <DCCReference Include="Model\uProduto.pas"/>
+        <DCCReference Include="Model\uLimiteCredito.pas"/>
+        <DCCReference Include="Model\uNegociacao.pas"/>
+        <DCCReference Include="Model\uNegociacaoItem.pas"/>
+        <DCCReference Include="Model\uNegociacaoResumo.pas"/>
+        <DCCReference Include="Model\uStatusNegociacao.pas"/>
+        <DCCReference Include="Common\uValidadores.pas"/>
+        <DCCReference Include="Common\uNegociacaoExceptions.pas"/>
+        <DCCReference Include="Common\uConexao.pas"/>
+        <DCCReference Include="Data\uProdutorRepository.pas"/>
+        <DCCReference Include="Data\uDistribuidorRepository.pas"/>
+        <DCCReference Include="Data\uProdutoRepository.pas"/>
+        <DCCReference Include="Data\uLimiteCreditoRepository.pas"/>
+        <DCCReference Include="Data\uNegociacaoRepository.pas"/>
+        <DCCReference Include="Business\uNegociacaoService.pas"/>
+        <DCCReference Include="Business\uProdutorService.pas"/>
+        <DCCReference Include="Business\uDistribuidorService.pas"/>
+        <DCCReference Include="Business\uProdutoService.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">ControleX.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">False</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')" Project="$(BDS)\Bin\CodeGear.Delphi.Targets"/>
+    <Import Condition="Exists('$(APPDATA)\Embarcadero\$(ProjectVersion)\UserTools.proj')" Project="$(APPDATA)\Embarcadero\$(ProjectVersion)\UserTools.proj"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>
