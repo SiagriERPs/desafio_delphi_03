@@ -23,7 +23,7 @@
         <SanitizedProjectName>ControleXTests</SanitizedProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
-        <DCC_UnitSearchPath>C:\Projetos\ControleX\src\Tests\DUnitX;C:\Projetos\ControleX\src\Model;C:\Projetos\ControleX\src\Common;C:\Projetos\ControleX\src\Data;C:\Projetos\ControleX\src\Business;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>DUnitX;..\Model;..\Common;..\Data;..\Business;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <VerInfo_Locale>1046</VerInfo_Locale>
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
