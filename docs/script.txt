@@ -1,0 +1,168 @@
+CREATE TABLE usuarios(
+	id integer NOT NULL,
+	nome varchar(150) NOT NULL,
+	login varchar(50) NOT NULL,
+	senha varchar(50) NOT NULL,
+	CONSTRAINT PK_USUARIO PRIMARY KEY (id),
+	CONSTRAINT uq_usuario_login UNIQUE (login)
+);
+
+CREATE GENERATOR gen_usuarios_id;
+
+
+CREATE TRIGGER usuarios_trigger FOR usuarios
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_usuarios_id, 1);
+END;
+
+INSERT INTO usuarios (nome, login, senha) VALUES ('aliare desafio', 'aliare', '1');
+
+
+CREATE TABLE produtos (
+	id integer NOT NULL,
+	nome_produto varchar(150) NOT NULL, 
+	preco_venda decimal(15,2) NOT NULL,
+	CONSTRAINT pk_produto PRIMARY key(id)
+);
+
+
+
+CREATE GENERATOR gen_produto_id;
+
+CREATE TRIGGER produto_trigger FOR produtos
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_produto_id, 1);
+END;
+
+INSERT INTO produtos (nome_produto, preco_venda) VALUES ('Herbicida', 180.90);
+
+INSERT INTO produtos (nome_produto, preco_venda) VALUES ('Cloreto de Potássio', 230.00);
+
+INSERT INTO produtos (nome_produto, preco_venda) VALUES ('Fungicida', 80.30);
+
+INSERT INTO produtos (nome_produto, preco_venda) VALUES ('Sement de Soja', 32.10);
+
+
+
+CREATE TABLE distribuidores (
+	id integer NOT NULL,
+	nome varchar(150) NOT NULL,
+	CNPJ varchar(18) NOT NULL,
+	CONSTRAINT pk_distribuidor_pk PRIMARY KEY (id)
+);
+
+CREATE GENERATOR gen_distribuidor_id;
+
+CREATE trigger distribuidor_trigger FOR distribuidores 
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_distribuidor_id, 1);
+END;
+
+INSERT INTO distribuidores (nome, CNPJ) VALUES ('AgroInsumo Ditribuidora LTDA', '11.222.333/0001-44');
+
+INSERT INTO distribuidores (nome, CNPJ) VALUES ('Central de Fertilizantes', '22.322.433/0001-55');
+
+INSERT INTO distribuidores (nome, CNPJ) VALUES ('CampoForte Distribuidora Sul', '55.552.363/0001-99');
+
+create TABLE produtores (
+	id integer NOT NULL,
+	nome varchar(150) NOT NULL,
+	CPF_CNPJ varchar (18) NOT NULL, 
+	CONSTRAINT pk_produtor PRIMARY KEY (id)
+);
+
+create GENERATOR gen_produtor_id;
+
+create TRIGGER produtor_trigger FOR produtores
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_produtor_id, 1);
+END;
+
+insert INTO produtores (nome, CPF_CNPJ) VALUES ('Fazenda Santa Rita LTDA', '12.345.678/0001-90')
+
+insert INTO produtores (nome, CPF_CNPJ) VALUES ('joão maria', '123.456.789-00');
+
+insert INTO produtores (nome, CPF_CNPJ) VALUES ('Agropecuária Boa Vista', '98.765.432/0001-10');
+
+
+CREATE TABLE produtor_distrib(
+	id integer NOT NULL,
+	id_produtor integer NOT NULL,
+	id_distribuidor integer NOT NULL,
+	limite_credito numeric(15,2) DEFAULT 0,
+	CONSTRAINT PK_ID_produtor_distribuidor PRIMARY KEY (id),
+	CONSTRAINT fk_prod_distrib_prod FOREIGN KEY (id_produtor)
+		REFERENCES produtores (id) ON DELETE CASCADE,
+	CONSTRAINT fk_prod_distrib_distrib FOREIGN KEY (id_distribuidor)
+		REFERENCES distribuidores (id) ON DELETE CASCADE 
+);
+
+create GENERATOR gen_prod_distrib_id;
+
+create TRIGGER produtor_distrib_trigger FOR produtor_distrib
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_prod_distrib_id, 1);
+END;
+
+CREATE TABLE negociacoes (
+	id integer NOT NULL,
+	id_produtor integer NOT NULL,
+	id_produto integer NOT NULL,
+	id_distribuidor integer NOT NULL,
+	codigo_negociacao integer NOT NULL,
+	status varchar(20),
+	data_cadastro date,
+	data_aprovacao date,
+	data_conclusao date,
+	data_cancelamento date,
+	valor_total_negoc decimal(15,2),
+	CONSTRAINT PK_ID_NEGOCIACOES PRIMARY KEY (id),
+	CONSTRAINT fk_negociacoes_produtor FOREIGN KEY (id_produtor)
+		REFERENCES produtores (id) ON DELETE CASCADE,
+	CONSTRAINT fk_negociacoes_produto FOREIGN KEY (id_produto)
+		REFERENCES produtos (id) ON DELETE CASCADE,
+	CONSTRAINT fk_negociacoes_distribuidor FOREIGN KEY (id_distribuidor)
+		REFERENCES distribuidores (id) ON DELETE CASCADE 
+);
+
+CREATE GENERATOR gen_negociacao_contrato_id;
+
+CREATE trigger negociacao_contrato_trg FOR negociacoes
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_negociacao_contrato_id, 1);
+END;
+
+
+CREATE TABLE produtos_negociacao_item (
+	id integer NOT NULL,
+	id_produto integer NOT NULL,
+	id_negociacao integer NOT NULL
+);
+
+create GENERATOR gen_produtos_negociacao_item_id;
+
+create TRIGGER prod_negociacao_item_trg FOR produtos_negociacao_item
+ACTIVE BEFORE INSERT POSITION 0
+AS
+BEGIN
+	IF (NEW.id IS null) THEN
+		NEW.id = gen_id(gen_produtos_negociacao_item_id, 1);
+END;
