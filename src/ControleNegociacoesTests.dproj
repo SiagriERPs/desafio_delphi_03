@@ -1,0 +1,82 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F45A1702-81F2-441A-B471-1188D70183F2}</ProjectGuid>
+        <ProjectVersion>20.3</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Console</AppType>
+        <MainSource>ControleNegociacoesTests.dpr</MainSource>
+        <ProjectName Condition="'$(ProjectName)'==''">ControleNegociacoesTests</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Debug)'!=''">
+        <Debug>true</Debug>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Release)'!=''">
+        <Release>true</Release>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <SanitizedProjectName>ControleNegociacoesTests</SanitizedProjectName>
+        <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
+        <DCC_ExeOutput>..\bin</DCC_ExeOutput>
+        <DCC_DcuOutput>..\bin\dcu\$(Platform)\$(Config)</DCC_DcuOutput>
+        <DCC_Define>TESTINSIGHT;$(DCC_Define)</DCC_Define>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="Model\Entidades\Model.Entidade.Produtor.pas"/>
+        <DCCReference Include="Model\Entidades\Model.Entidade.Distribuidor.pas"/>
+        <DCCReference Include="Model\Entidades\Model.Entidade.Produto.pas"/>
+        <DCCReference Include="Model\Entidades\Model.Entidade.Negociacao.pas"/>
+        <DCCReference Include="Model\Entidades\Model.Entidade.NegociacaoItem.pas"/>
+        <DCCReference Include="Model\Entidades\Model.Entidade.ProdutorLimite.pas"/>
+        <DCCReference Include="Model\Repository\Model.Repository.Interfaces.pas"/>
+        <DCCReference Include="Model\Service\Model.Service.Validadores.pas"/>
+        <DCCReference Include="Model\Service\Model.Service.Credito.pas"/>
+        <DCCReference Include="Model\Service\Model.Service.Negociacao.pas"/>
+        <DCCReference Include="Test\Test.Mocks.pas"/>
+        <DCCReference Include="Test\Test.CreditoService.pas"/>
+        <DCCReference Include="Test\Test.StatusNegociacao.pas"/>
+        <DCCReference Include="Test\Test.Validadores.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Debug</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Release</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Console</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">ControleNegociacoesTests.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">False</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>
