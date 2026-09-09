@@ -1,0 +1,150 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D3B5C91F-6C41-4E87-9A1D-3C5E8E0124B8}</ProjectGuid>
+        <ProjectVersion>20.1</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <MainSource>ControleNegociacao.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_DcuOutput>..\bin\dcu</DCC_DcuOutput>
+        <DCC_ExeOutput>..\bin</DCC_ExeOutput>
+        <DCC_MapFile>3</DCC_MapFile>
+        <DCC_E>false</DCC_E>
+        <DCC_N>false</DCC_N>
+        <DCC_S>false</DCC_S>
+        <DCC_F>false</DCC_F>
+        <DCC_K>false</DCC_K>
+        <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
+        <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
+        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
+        <SanitizedProjectName>ControleNegociacao</SanitizedProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <DCC_UsePackage>rtl;vcl;vclactnband;vclx;xmlrtl;vclie;dbrtl;vcldb;FireDAC;FireDACCommon;FireDACCommonDriver;FireDACCommonODBC;FireDACMSAccDriver;FireDACMySQLDriver;FireDACPgDriver;FireDACIBDriver;FireDACSqliteDriver;FireDACADSDriver;FireDACODBCDriver;FireDACDataSnapDriver;FireDACInfxDriver;FireDACMongoDriver;FireDACTDataDriver;FireDACDb2Driver;FireDACOracleDriver;FireDACSAPIDriver;FireDACASADriver;FireDACMSSQLDriver;vclFireDAC;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_Keys>CompanyName=Aliare;FileDescription=Sistema de Controle de Negociações;FileVersion=1.0.0.0;InternalName=ControleNegociacao;LegalCopyright=;LegalTrademarks=;OriginalFilename=ControleNegociacao.exe;ProductName=Controle de Negociações;ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Locale>1046</VerInfo_Locale>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
+        <DCC_RemoteDebug>true</DCC_RemoteDebug>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="model\model.enums.pas"/>
+        <DCCReference Include="model\model.distribuidor.pas"/>
+        <DCCReference Include="model\model.produto.pas"/>
+        <DCCReference Include="model\model.produtorlimite.pas"/>
+        <DCCReference Include="model\model.produtor.pas"/>
+        <DCCReference Include="model\model.negociacaoitem.pas"/>
+        <DCCReference Include="model\model.negociacao.pas"/>
+        <DCCReference Include="utils\utils.excecoes.pas"/>
+        <DCCReference Include="utils\utils.documentos.pas"/>
+        <DCCReference Include="connection\connection.interfaces.pas"/>
+        <DCCReference Include="connection\connection.firedac.pas"/>
+        <DCCReference Include="database\database.config.pas"/>
+        <DCCReference Include="database\database.migrator.pas"/>
+        <DCCReference Include="repository\repository.interfaces.pas"/>
+        <DCCReference Include="repository\repository.base.pas"/>
+        <DCCReference Include="repository\repository.distribuidor.pas"/>
+        <DCCReference Include="repository\repository.produto.pas"/>
+        <DCCReference Include="repository\repository.produtor.pas"/>
+        <DCCReference Include="repository\repository.negociacao.pas"/>
+        <DCCReference Include="service\service.interfaces.pas"/>
+        <DCCReference Include="service\service.credito.pas"/>
+        <DCCReference Include="service\service.negociacao.pas"/>
+        <DCCReference Include="view\view.principal.pas">
+            <Form>FrmPrincipal</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.distribuidor.pas">
+            <Form>FrmDistribuidor</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.produto.pas">
+            <Form>FrmProduto</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.produtor.pas">
+            <Form>FrmProdutor</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.manutencaonegociacao.pas">
+            <Form>FrmManutencaoNegociacao</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.consultanegociacoes.pas">
+            <Form>FrmConsultaNegociacoes</Form>
+        </DCCReference>
+        <DCCReference Include="view\view.relatorionegociacoes.pas">
+            <Form>FrmRelatorioNegociacoes</Form>
+        </DCCReference>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Application</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">ControleNegociacao.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>

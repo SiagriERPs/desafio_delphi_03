@@ -1,0 +1,91 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F7C4B182-E859-4672-8703-9E49B1F20C47}</ProjectGuid>
+        <ProjectVersion>20.1</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <MainSource>ControleNegociacaoTests.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Console</AppType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_DcuOutput>..\bin\dcu</DCC_DcuOutput>
+        <DCC_ExeOutput>..\bin</DCC_ExeOutput>
+        <DCC_E>false</DCC_E>
+        <DCC_N>false</DCC_N>
+        <DCC_S>false</DCC_S>
+        <DCC_F>false</DCC_F>
+        <DCC_K>false</DCC_K>
+        <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
+        <SanitizedProjectName>ControleNegociacaoTests</SanitizedProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="..\src\utils\utils.excecoes.pas"/>
+        <DCCReference Include="..\src\utils\utils.documentos.pas"/>
+        <DCCReference Include="..\src\model\model.enums.pas"/>
+        <DCCReference Include="..\src\model\model.distribuidor.pas"/>
+        <DCCReference Include="..\src\model\model.produto.pas"/>
+        <DCCReference Include="..\src\model\model.produtorlimite.pas"/>
+        <DCCReference Include="..\src\model\model.produtor.pas"/>
+        <DCCReference Include="..\src\model\model.negociacaoitem.pas"/>
+        <DCCReference Include="..\src\model\model.negociacao.pas"/>
+        <DCCReference Include="..\src\connection\connection.interfaces.pas"/>
+        <DCCReference Include="..\src\connection\connection.firedac.pas"/>
+        <DCCReference Include="..\src\database\database.config.pas"/>
+        <DCCReference Include="..\src\database\database.migrator.pas"/>
+        <DCCReference Include="..\src\repository\repository.interfaces.pas"/>
+        <DCCReference Include="..\src\repository\repository.base.pas"/>
+        <DCCReference Include="..\src\repository\repository.distribuidor.pas"/>
+        <DCCReference Include="..\src\repository\repository.produto.pas"/>
+        <DCCReference Include="..\src\repository\repository.produtor.pas"/>
+        <DCCReference Include="..\src\repository\repository.negociacao.pas"/>
+        <DCCReference Include="..\src\service\service.interfaces.pas"/>
+        <DCCReference Include="..\src\service\service.credito.pas"/>
+        <DCCReference Include="..\src\service\service.negociacao.pas"/>
+        <DCCReference Include="testes.documentos.pas"/>
+        <DCCReference Include="testes.status.pas"/>
+        <DCCReference Include="testes.calculos.pas"/>
+        <DCCReference Include="testes.credito.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Application</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">ControleNegociacaoTests.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+</Project>

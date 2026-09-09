@@ -1,0 +1,48 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{A85E64FE-8DF5-4F54-9426-302E9EB0A101}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="src\ControleNegociacao.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="tests\ControleNegociacaoTests.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="ControleNegociacao">
+        <MSBuild Projects="src\ControleNegociacao.dproj"/>
+    </Target>
+    <Target Name="ControleNegociacao:Clean">
+        <MSBuild Projects="src\ControleNegociacao.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ControleNegociacao:Make">
+        <MSBuild Projects="src\ControleNegociacao.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ControleNegociacaoTests">
+        <MSBuild Projects="tests\ControleNegociacaoTests.dproj"/>
+    </Target>
+    <Target Name="ControleNegociacaoTests:Clean">
+        <MSBuild Projects="tests\ControleNegociacaoTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ControleNegociacaoTests:Make">
+        <MSBuild Projects="tests\ControleNegociacaoTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="ControleNegociacao;ControleNegociacaoTests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="ControleNegociacao:Clean;ControleNegociacaoTests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="ControleNegociacao:Make;ControleNegociacaoTests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
